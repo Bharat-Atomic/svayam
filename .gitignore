@@ -1,0 +1,7 @@
+# what a build makes: out/ is deployed, never committed
+sites/*/out/
+compiled/
+
+.DS_Store
+*~
+.wrangler/

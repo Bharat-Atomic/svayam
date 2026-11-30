@@ -1,0 +1,20 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760 260' width='760' height='260'>
+<polyline points='50.0,130.0 730.0,130.0' fill='none' stroke='#000' stroke-width='0.6' stroke-linejoin='round'/>
+<polyline points='552.6,245.0 552.6,15.0' fill='none' stroke='#000' stroke-width='0.6' stroke-linejoin='round' stroke-dasharray='1.5 3.5'/>
+<polyline points='50.0,107.7 730.0,138.8' fill='none' stroke='#000' stroke-width='0.9' stroke-linejoin='round'/>
+<polyline points='50.0,152.3 730.0,121.2' fill='none' stroke='#000' stroke-width='0.9' stroke-linejoin='round'/>
+<polyline points='50.0,89.7 730.0,151.9' fill='none' stroke='#000' stroke-width='0.9' stroke-linejoin='round'/>
+<polyline points='50.0,170.3 730.0,108.1' fill='none' stroke='#000' stroke-width='0.9' stroke-linejoin='round'/>
+<polyline points='50.0,80.3 730.0,173.6' fill='none' stroke='#000' stroke-width='0.9' stroke-linejoin='round'/>
+<polyline points='50.0,179.7 730.0,86.4' fill='none' stroke='#000' stroke-width='0.9' stroke-linejoin='round'/>
+<polyline points='50.0,83.7 730.0,208.2' fill='none' stroke='#000' stroke-width='0.9' stroke-linejoin='round'/>
+<polyline points='50.0,176.3 730.0,51.8' fill='none' stroke='#000' stroke-width='0.9' stroke-linejoin='round'/>
+<polyline points='50.0,104.2 730.0,259.8' fill='none' stroke='#000' stroke-width='2.1' stroke-linejoin='round'/>
+<polyline points='50.0,155.8 730.0,0.2' fill='none' stroke='#000' stroke-width='2.1' stroke-linejoin='round'/>
+<text x='545.6' y='29.0' fill='#000' font-size='13' text-anchor='end' font-family='Baskerville, Georgia, Palatino, serif'>image plane: gentle rays cross here</text>
+<polyline points='162.7,55.6 162.7,119.9' fill='none' stroke='#000' stroke-width='0.6' stroke-linejoin='round' stroke-dasharray='1.5 3.5'/>
+<circle cx='162.7' cy='130.0' r='3.2' fill='#fff' stroke='#000' stroke-width='1.3'/>
+<text x='162.7' y='49.6' fill='#000' font-size='13' text-anchor='middle' font-family='Baskerville, Georgia, Palatino, serif'>the steepest rays (heavy) cross here</text>
+<circle cx='552.6' cy='130.0' r='3.2' fill='#000'/>
+<text x='54.0' y='239.0' fill='#000' font-size='12' text-anchor='start' font-family='Baskerville, Georgia, Palatino, serif'>rays of momentum ±0.02 to ±0.10; heights and distances in half-widths</text>
+</svg>

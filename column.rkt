@@ -1,3 +1,104 @@
+; --- Motivation --- 
+
+; Theorem: A compiler and the runtime of a language articulate error
+; messages under the assumption that the programmer knows the entire language.
+
+; Therefore we construct a small language by codifying notation from
+; pre-algebra courses in middle-school: function definitions, function
+; applications, conditionals. And we extend this small set with atomic data
+; (numbers, booleans) plus structure definitions.
+
+
+;; --- Grammar --- 
+
+; program = definition-or-expression ...
+; 
+; definition-or-expression = definition
+;                          | expression
+; 
+; definition = (define (variable variable variable ...) expression)
+; 
+; expression = variable 
+;            | value
+;            | (primitive expression expression ...)
+;            | (variable expression expression ...)
+;            | (cond [expression expression] ... [expression expression])
+;            | (cond [expression expression] ... [else expression])
+; 
+; interpretation a grammar of a language dictates how to form sentences.  
+
+
+;; --- Values ---
+
+; Numbers Data Definitions
+
+
+; A Boolean is one of:
+; - true
+; - false
+; interpretation boolean values represent the status of a switch
+
+
+; Any value is one of:
+; - Number
+; - Boolean
+; - (make-column Beam ModuleStack)
+; ...
+; interpretation represents the universe of data
+
+
+
+; empty : empty?
+; The empty list: '()
+; 
+; 
+; true : boolean?
+; The true value. #true
+; 
+; 
+; false : boolean?
+; The false value: #false
+;
+
+;; --- Constructors ---
+; 
+; (cons x y) -> list?
+;    x : any/c
+;    y : list?
+; Constructs a list.
+; 
+; 
+; (list x ...) -> list?
+;    x : any/c
+; Constructs a list of its arguments.
+
+
+
+;; --- Predicates --
+; 
+; (empty? x) -> boolean?
+;    x : any/c
+; Determines whether some value is the empty list.
+; 
+; 
+; (boolean? x) -> boolean?
+;    x : any/c
+; Determines whether some value is a boolean.
+; 
+; 
+; (cons? x) -> boolean?
+;    x : any/c
+; Determines whether some value is a constructed list.
+; 
+; 
+; (list? x) -> boolean?
+;    x : any/c
+; Checks whether the given value is a list.
+; 
+
+;; --- Data Definitions ---
+
+
 ; An N is a Natural number
 ; An NNN is a Non-negative number
 ; A PN is a Positive number

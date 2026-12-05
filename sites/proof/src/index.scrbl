@@ -1,5 +1,7 @@
 #lang scribble/manual
-@(require racket/list scribble/core scribble/html-properties "../../common.rkt")
+@(require racket/list racket/runtime-path scribble/core scribble/html-properties "../../common.rkt")
+
+@(define-runtime-path book-pdf "the-little-architect.pdf")
 
 @(define (stanza . lines)
    (nested #:style 'inset
@@ -63,5 +65,7 @@
 यथा गीता तथा चेदं तस्माच्छन्दसि निश्चितम् ॥}
 
 @para{- अथर्व शुक्ल}
+
+@para{@element[(style #f (list (link-resource book-pdf)))]{Draft}}
 
 @(build-footer)

@@ -45,6 +45,7 @@ millions of lines of code.
       - "Internally the launcher runs the bundled interpreter with a small preamble prepended" p3.
       - wow, for each run you have to create a new port
       - "for  scripting backwards compatibility"
-      - ... can't I just treat it as a simple batch program?
+      - ... can't I just treat it as a simple batch program? Pursuing this. 
   - stack: python <-> julia or lua
-- uv is integrated. imports had to be reordered to not complain. 
+- uv is integrated. imports had to be reordered to not complain.
+- the existing designs now compile. there are some missing designs here. 

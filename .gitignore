@@ -5,3 +5,6 @@ compiled/
 .DS_Store
 *~
 .wrangler/
+
+# pyfemm data file
+*.npy

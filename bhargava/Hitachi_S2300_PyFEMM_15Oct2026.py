@@ -6,9 +6,10 @@ Created on Thu Oct 15 12:51:03 2026
 """
 
 import os
-os.chdir('D:/pyfemm-0.1.1')
-import numpy as np
+
 import femm
+import numpy as np
+
 from femm_materials import add_iron
 
 
@@ -219,7 +220,7 @@ def Hitachi_Brz_data(ncoil02, ic2, ncoil01, ic1, material='Linear', pp_gap=4.0, 
 
         data = np.reshape(data,(-1,4))
 
-        os.chdir('D:/FESEM_V1')
+        os.chdir(os.path.dirname(os.path.abspath(__file__)))
         ofn = 'HitachiSEM_BField_data.npy'
         np.save(ofn,data)
         print(ofn + ' is saved !!')

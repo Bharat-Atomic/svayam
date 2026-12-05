@@ -4,11 +4,12 @@ replaced by a lens whose pole-piece gap holds the specimen, so the specimen sits
 (The side-entry slot for the specimen holder is not modelled - FEMM axisymmetric only.)
 """
 import os
-os.chdir('D:/pyfemm-0.1.1')
-import numpy as np
+
 import femm
-from femm_materials import add_iron
+import numpy as np
+
 from BARCSEM_PyFEMM_13Oct26 import BARC_geometry, draw_polygon
+from femm_materials import add_iron
 
 OBJ_GAP_Z = 15.0      # FEMM z (mm) of the objective gap centre = specimen position (plot z = 325 - 15 = 310)
 
@@ -124,7 +125,7 @@ def BARC_Imm_Brz_data(ncoil01, ic1, ncoil02, ic2, pp_gap, material='Linear', obj
         ree = np.linspace(0, 4, 101)
         data = np.array([[r, z, *femm.mo_getb(r, z)] for z in zee for r in ree])
 
-        os.chdir('D:/FESEM_V1')
+        os.chdir(os.path.dirname(os.path.abspath(__file__)))
         ofn = 'BARCImm_BField_data.npy'
         np.save(ofn,data)
         print(ofn + ' is saved !!')

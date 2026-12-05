@@ -1,7 +1,7 @@
 import os
-os.chdir('D:/pyfemm-0.1.1')
-import numpy as np
+
 import femm
+import numpy as np
 
 
 def draw_polygon(pts):
@@ -291,7 +291,7 @@ def ThreeLens_Brz_data(z12, z23, ncoil, ic1, ic2, ic3, Liner_Dia):
         data = np.reshape(data,(-1,4))
         #print(np.shape(data))
         
-        os.chdir('D:/FESEM_V1')
+        os.chdir(os.path.dirname(os.path.abspath(__file__)))
         ofn = 'ThreeLens_BField_data.npy'
         np.save(ofn,data)#,delimiter=',')
         print(ofn + ' is saved !!')

@@ -4,9 +4,10 @@ objective is replaced by a lens whose pole-piece gap holds the specimen, so the 
 (The side-entry slot for the specimen holder is not modelled - FEMM axisymmetric only.)
 """
 import os
-os.chdir('D:/pyfemm-0.1.1')
-import numpy as np
+
 import femm
+import numpy as np
+
 from femm_materials import add_iron
 from Hitachi_S2300_PyFEMM_15Oct2026 import Hitachi_geometry, draw_polygon
 
@@ -122,7 +123,7 @@ def Hitachi_Imm_Brz_data(ncoil02, ic2, ncoil01, ic1, material='Linear', obj_gap=
         ree = np.linspace(0, 4, 101)
         data = np.array([[r, z, *femm.mo_getb(r, z)] for z in zee for r in ree])
 
-        os.chdir('D:/FESEM_V1')
+        os.chdir(os.path.dirname(os.path.abspath(__file__)))
         ofn = 'HitachiImm_BField_data.npy'
         np.save(ofn,data)
         print(ofn + ' is saved !!')

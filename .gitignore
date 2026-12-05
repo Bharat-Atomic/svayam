@@ -8,3 +8,9 @@ compiled/
 
 # pyfemm data file
 *.npy
+
+# python: bytecode, virtualenvs, tool caches
+__pycache__/
+*.py[cod]
+.venv/
+.ruff_cache/

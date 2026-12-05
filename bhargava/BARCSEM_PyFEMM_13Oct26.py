@@ -1,7 +1,8 @@
 import os
-os.chdir('D:/pyfemm-0.1.1')
-import numpy as np
+
 import femm
+import numpy as np
+
 from femm_materials import add_iron
 
 
@@ -241,7 +242,7 @@ def BARC_Brz_data(ncoil01, ic1, ncoil02, ic2, pp_gap, material='Linear', pp_dia=
 
         data = np.reshape(data,(-1,4))
 
-        os.chdir('D:/FESEM_V1')
+        os.chdir(os.path.dirname(os.path.abspath(__file__)))
         ofn = 'BARCSEM_BField_data.npy'
         np.save(ofn,data)
         print(ofn + ' is saved !!')

@@ -3,44 +3,87 @@
     - BARC SEM tab: 'Geometry' pull-down recalls a shape from the geometry library (D:/FESEM_V1/geometries, geo.py);
       'BARC file (parametric)' keeps the V1 behaviour (BARC_geometry from BARCSEM_PyFEMM_13Oct26.py)
     - BARC SEM tab: 'Save Geometry to Git' stores the geometry on screen as a new library version and commits it """
-import os, sys
+import os
+import sys
+
 # The PyFEMM modules chdir to D:/pyfemm-0.1.1 on import, so find them by this file's folder, not the cwd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import datetime
+import importlib
 import json
+import random
 import re
 import shutil
-import datetime
 import subprocess
-import importlib
-import random
+
 import numpy as np
-from PyFEMM_BField_Generator import ThreeLens_Brz_data, ThreeLens_geometry
+
 from BARCSEM_PyFEMM_13Oct26 import BARC_Brz_data, BARC_geometry
+from femm_materials import MATERIALS
+
 #from BARCSEM_PyFEMM_18Nov26_ObjOpt import BARC_Brz_data, BARC_geometry
 from Hitachi_S2300_PyFEMM_15Oct2026 import Hitachi_Brz_data, Hitachi_geometry
-from femm_materials import MATERIALS
-from tag_vertices import vertex_tag
+from PyFEMM_BField_Generator import ThreeLens_Brz_data, ThreeLens_geometry
+
+try:
+    from tag_vertices import vertex_tag
+except ImportError:              # tag_vertices.py is not in the code dump: label vertices <part>.<index>
+    def vertex_tag(i, part_no):
+        return f"{part_no}.{i}"
 import femm
-import BARC_Thermal_PyFEMM       # steady-state coil heating (PyFEMM Heat Analysis button)
-import geo                       # geometry library: D:/FESEM_V1/geo.py, shapes in D:/FESEM_V1/geometries
-from scipy.interpolate import interp1d
-from scipy.interpolate import RegularGridInterpolator, make_interp_spline, BivariateSpline, bisplev
+
+try:
+    import BARC_Thermal_PyFEMM  # steady-state coil heating (PyFEMM Heat Analysis button)
+except ImportError:              # not in the code dump: no PyFEMM Heat Analysis button
+    BARC_Thermal_PyFEMM = None
+try:
+    import geo  # geometry library: geo.py, shapes in geometries/
+except ImportError:              # not in the code dump: no Geometry pull-down or Save Geometry to Git
+    geo = None
 import math
-from scipy.integrate import solve_ivp, simpson
-from PyQt5.QtCore import Qt, QLocale, QTimer, QSize
 import textwrap
-from PyQt5.QtWidgets import (QApplication, QMainWindow, QWidget, QLabel, QGridLayout, QPushButton, QHeaderView,
-                             QVBoxLayout, QHBoxLayout, QMessageBox, QGroupBox,
-                             QSpinBox, QDoubleSpinBox, QComboBox, QTabWidget, QTableWidget, QTableWidgetItem,
-                             QDialog, QFormLayout, QLineEdit, QCheckBox, QDialogButtonBox)
-from PyQt5.QtGui import QFont, QBrush, QColor
+
 from matplotlib.backends.backend_qt5agg import FigureCanvasQTAgg as FigureCanvas
 from matplotlib.backends.backend_qt5agg import NavigationToolbar2QT
+from matplotlib.colors import BoundaryNorm, ListedColormap
 from matplotlib.figure import Figure
 from matplotlib.patches import Polygon
-from matplotlib.colors import BoundaryNorm, ListedColormap
 from matplotlib.path import Path
+from PyQt5.QtCore import QLocale, QSize, Qt, QTimer
+from PyQt5.QtGui import QBrush, QColor, QFont
+from PyQt5.QtWidgets import (
+    QApplication,
+    QCheckBox,
+    QComboBox,
+    QDialog,
+    QDialogButtonBox,
+    QDoubleSpinBox,
+    QFormLayout,
+    QGridLayout,
+    QGroupBox,
+    QHBoxLayout,
+    QHeaderView,
+    QLabel,
+    QLineEdit,
+    QMainWindow,
+    QMessageBox,
+    QPushButton,
+    QSpinBox,
+    QTableWidget,
+    QTableWidgetItem,
+    QTabWidget,
+    QVBoxLayout,
+    QWidget,
+)
+from scipy.integrate import simpson, solve_ivp
+from scipy.interpolate import (
+    BivariateSpline,
+    RegularGridInterpolator,
+    bisplev,
+    interp1d,
+    make_interp_spline,
+)
 
 
 class NumberBox(QDoubleSpinBox):
@@ -104,7 +147,7 @@ def number(widget):
 # Lens-model modules reloaded by Draw Geometry / Generate B Field
 LENS_MODULES = ('femm_materials', 'PyFEMM_BField_Generator', 'BARCSEM_PyFEMM_13Oct26', 'Hitachi_S2300_PyFEMM_15Oct2026',
                 'BARC_Thermal_PyFEMM')
-THERMAL_DIR = 'D:/FESEM_V1/BARC_Thermal_GUI'        # results of the PyFEMM Heat Analysis button
+THERMAL_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'BARC_Thermal_GUI')        # results of the PyFEMM Heat Analysis button
 
 # |B| map of Update Plot: one flat colour per band (T), tuned to show iron saturation. Calm blues for the normal
 # working range, warning colours as the iron nears saturation, B_SAT_OVER above the last edge. Set the edges from
@@ -271,7 +314,8 @@ class SaveGeometryDialog(QDialog):
 def reload_lens_modules():
     """ Re-imports the lens-model files so edits made while the window is open take effect """
     for name in LENS_MODULES:
-        importlib.reload(sys.modules[name])
+        if name in sys.modules:
+            importlib.reload(sys.modules[name])
 
 
 def current(func):
@@ -1766,7 +1810,7 @@ class MainWindow(QMainWindow):
         ]
         return SEMTab(lens_fields, ThreeLens_Brz_data,
                       gen_args=["z12", "z23", "Ncoil", "ic1", "ic2", "ic3", "Liner_dia"],
-                      data_file='D:/FESEM_V1/ThreeLens_BField_data.npy', z_top=200, z_img="400.0",
+                      data_file=os.path.join(REPO, 'ThreeLens_BField_data.npy'), z_top=200, z_img="400.0",
                       geometry=ThreeLens_geometry, geom_args=["z12", "z23", "Liner_dia"])
 
     def setup_tab2(self):
@@ -1781,17 +1825,15 @@ class MainWindow(QMainWindow):
             ("PPDia", "PP_Dia (mm):", "1.5", True),
             ("CLGap", "CLGap (mm):", "0.0", True),
             ("Material", "Yoke Material:", "Linear", MATERIALS),
-            # shifts (FEMM r, z) of the whole condensor and objective lenses - the a, b in BARC_geometry
-            ("CondDr", "Cond. dr (mm):", "0.0", True),
-            ("CondDz", "Cond. dz (mm):", "0.0", True),
-            ("ObjDr", "Obj. dr (mm):", "-5.0", True),
-            ("ObjDz", "Obj. dz (mm):", "-35.0", True),
+            # The Cond./Obj. dr, dz shift inputs belonged to BARCSEM_PyFEMM_18Nov26_ObjOpt.py, which is not in
+            # the code dump; BARC_geometry of BARCSEM_PyFEMM_13Oct26.py takes no shifts
         ]
-        shifts = ["CondDr", "CondDz", "ObjDr", "ObjDz"]
+        shifts = []
         return SEMTab(lens_fields, BARC_Brz_data,
                       gen_args=["Ncoil", "ic1", "Ncoil2", "ic2", "PPGap", "Material", "PPDia", "CLGap", *shifts],
-                      data_file='D:/FESEM_V1/BARCSEM_BField_data.npy', z_top=325, z_img="400.0",
-                      geometry=BARC_geometry, geom_args=["PPGap", "PPDia", "CLGap", *shifts], library=True)
+                      data_file=os.path.join(REPO, 'BARCSEM_BField_data.npy'), z_top=325, z_img="400.0",
+                      geometry=BARC_geometry, geom_args=["PPGap", "PPDia", "CLGap", *shifts],
+                      library=geo is not None and BARC_Thermal_PyFEMM is not None)
 
     def setup_tab3(self):
         # Hitachi_Brz_data(ncoil_cond, ic_cond, ncoil_obj, ic_obj, material, pp_gap, clgap)
@@ -1806,14 +1848,15 @@ class MainWindow(QMainWindow):
         ]
         return SEMTab(lens_fields, Hitachi_Brz_data,
                       gen_args=["Ncoil", "ic1", "Ncoil2", "ic2", "Material", "PPGap", "CLGap"],
-                      data_file='D:/FESEM_V1/HitachiSEM_BField_data.npy', z_top=330, z_img="400.0",
+                      data_file=os.path.join(REPO, 'HitachiSEM_BField_data.npy'), z_top=330, z_img="400.0",
                       geometry=Hitachi_geometry, geom_args=["PPGap", "CLGap"],
                       # PyFEMM Heat Analysis (BARC_Thermal_PyFEMM.run) of the Hitachi file geometry; Condensor
                       # Yoke1 is the inner pole. Coil wire 0.9 mm as in Hitachi_Brz_data.
                       thermal=dict(parts={'condensor_pts': 'Condensor Yoke', 'pole_pts': 'Condensor Yoke1',
                                           'cond_coil': 'Condensor Coil', 'Obj_pts': 'Objective Yoke',
                                           'Obj_coil': 'Objective Coil'},
-                                   wire_d=0.9, out_dir='D:/FESEM_V1/Hitachi_Thermal_GUI', name="Hitachi file"))
+                                   wire_d=0.9, out_dir=os.path.join(REPO, 'Hitachi_Thermal_GUI'),
+                                   name="Hitachi file") if BARC_Thermal_PyFEMM else None)
 
 
 if __name__ == "__main__":

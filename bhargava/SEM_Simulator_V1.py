@@ -660,7 +660,7 @@ class SEMTab(QWidget):
 
         # Sub-layout at the bottom of the right side: results table, aperture table to its right
         right_sub_hbox = QHBoxLayout()
-        font = QFont("Arial", 8)  # Name and point size
+        font = QFont("Arial", 11)  # make this larger, too small on my mac. 
 
         # Results: 6 rows x 4 groups - a group title on row 0 (spanning the group), then one quantity per row
         # with its name and its value in two columns (positions in RESULT_CELLS, filled by set_result)
@@ -697,7 +697,7 @@ class SEMTab(QWidget):
         self.ap_table.setColumnCount(len(ap_headers))
         self.ap_table.setHorizontalHeaderLabels(ap_headers)
         # the app-wide font (set in __main__) overrides setFont on the header, a style sheet does not
-        self.ap_table.setStyleSheet("QTableWidget, QHeaderView::section { font-family: Arial; font-size: 7pt; }")
+        self.ap_table.setStyleSheet("QTableWidget, QHeaderView::section { font-family: Arial; font-size: 10pt; }")
         self.ap_table.horizontalHeader().setSectionResizeMode(QHeaderView.Stretch)
         self.ap_table.verticalHeader().setVisible(False)
         self.ap_table.verticalHeader().setSectionResizeMode(QHeaderView.ResizeToContents)
@@ -1778,7 +1778,7 @@ class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
         self.setWindowTitle("SEM Simulator V2")
-        self.resize(1800, 800)
+        self.resize(1600, 950)
 
         # Create the central tab widget
         self.tabs = QTabWidget()
@@ -1862,10 +1862,10 @@ class MainWindow(QMainWindow):
 if __name__ == "__main__":
     app = QApplication(sys.argv)
     # Create a global font and apply it to the entire app
-    global_font = QFont("Helvetica", 10)
+    global_font = QFont("Helvetica", 13)
     QApplication.setFont(global_font)
-    app.setStyleSheet("QLabel { font-size: 7pt; } QSpinBox, QDoubleSpinBox, QComboBox { font-size: 7pt; } "
-                      "QGroupBox { font-size: 7pt; }")
+    app.setStyleSheet("QLabel { font-size: 10pt; } QSpinBox, QDoubleSpinBox, QComboBox { font-size: 10pt; } "
+                      "QGroupBox { font-size: 10pt; }")
     window = MainWindow()
     window.show()
     sys.exit(app.exec_())

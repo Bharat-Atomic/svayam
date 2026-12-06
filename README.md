@@ -1,6 +1,6 @@
 # svayam
 
-!(svayam logo)[./tree.png]
+![svayam logo](./tree.png)
 
 The evaluator, which determines the meaning of expressions in a programming language, is just another program. - SICP (Ch4)
 

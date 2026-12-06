@@ -48,4 +48,16 @@ Quick design of the language stack:
 - assets:
   - RISC-V boards (hifive) x 2
 
+---
+
+analysis:
+
+- electron optics proofs (connect glazer with H-flow)
+- cases to be verified against existing simulators then lean-check
+  - size of lean proofs is too large, takes too long. optimize. 
+- add flexibility
+- market analysis
+
+---
+
 ![3 logo](./3.png)

@@ -56,7 +56,10 @@ analysis:
 - cases to be verified against existing simulators then lean-check
   - size of lean proofs is too large, takes too long. optimize. 
 - add flexibility
+- optimal experiment design - bayesian formulation
 - market analysis
+- ml models (autodiff) 
+
 
 ---
 

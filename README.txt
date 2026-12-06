@@ -1,8 +1,10 @@
 svayam
 
-Free and Open Source Electron Optics Simulators
+The evaluator, which determines the meaning of expressions in a programming language, is just another program. - SICP (Ch4)
 
-- Schottky feg/Cold field/Carbon nanotube/tungsten filament
+Free and Open Source OPTICS Simulators:
+
+- Schottky FEG/Cold-field/Carbon-nanotubes/Tungsten-filament
 - Column simulator - 2d, 3d, electrostatic + magnetic
   - only magnetic + electrostatic
 - monte carlo (at the gun), monte carlo (at the sample) (todo, scattering)

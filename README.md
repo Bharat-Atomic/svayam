@@ -47,3 +47,5 @@ Quick design of the language stack:
 
 - assets:
   - RISC-V boards (hifive) x 2
+
+![3 logo](./3.png)

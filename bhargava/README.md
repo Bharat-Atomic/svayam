@@ -1,5 +1,7 @@
 # SEM_Simulator_V1_Bhargava_Code
 
+Atharva's REVIEW IN PROGRESS 
+
 Run SEM_Simulator_V1.py to launch the GUI for the ray-trace simulation
 
 
@@ -49,3 +51,6 @@ millions of lines of code.
   - stack: python <-> julia or lua
 - uv is integrated. imports had to be reordered to not complain.
 - the existing designs now compile. there are some missing designs here. 
+
+
+

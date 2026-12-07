@@ -61,6 +61,8 @@ analysis:
 - ml models (autodiff) 
 
 
+- added LICENSE: free software - AGPL V3
+
 ---
 
 ![3 logo](./3.png)

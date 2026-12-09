@@ -4,7 +4,7 @@
 
 The evaluator, which determines the meaning of expressions in a programming language, is just another program. - SICP (Ch4)
 
-Free and Open Source OPTICS Simulators:
+Free ~and Open Source~ OPTICS Simulators:
 
 - Schottky FEG/Cold-field/Carbon-nanotubes/Tungsten-filament
 - Column simulator - 2d, 3d, electrostatic + magnetic

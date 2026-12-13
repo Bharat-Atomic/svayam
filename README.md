@@ -65,4 +65,23 @@ analysis:
 
 ---
 
+'flexibility' and 'trust' are opposing each other: 
+
+options: robin milner's LCF, boyer-moore style provers (good for refinement proofs), calculus of _inductive_ constructions (needs to be the 'base').  
+
+- small kernel (a rewriting theorem prover)
+- RV32I subset, step func against formalized spec
+- development of this risc-v chip should be step-wise 'additive dispatch'
+
+Do i need to model my type theory's meta-theory? then HOL (it's small). 
+
+- the compiler i verify in the kernel then speeds up the kernel! 
+
+
+- chlipala's light bulb paper is nice!
+- **the revenge of the son of the lisp machine**
+- david Milawa (to-read)
+
+---
+
 ![3 logo](./3.png)

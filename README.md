@@ -4,7 +4,7 @@
 
 The evaluator, which determines the meaning of expressions in a programming language, is just another program. - SICP (Ch4)
 
-Free and Open Source OPTICS Simulators:
+Free ~and Open Source~ OPTICS Simulators:
 
 - Schottky FEG/Cold-field/Carbon-nanotubes/Tungsten-filament
 - Column simulator - 2d, 3d, electrostatic + magnetic
@@ -60,6 +60,27 @@ analysis:
 - market analysis
 - ml models (autodiff) 
 
+
+- added LICENSE: free software - AGPL V3
+
+---
+
+'flexibility' and 'trust' are opposing each other: 
+
+options: robin milner's LCF, boyer-moore style provers (good for refinement proofs), calculus of _inductive_ constructions (needs to be the 'base').  
+
+- small kernel (a rewriting theorem prover)
+- RV32I subset, step func against formalized spec
+- development of this risc-v chip should be step-wise 'additive dispatch'
+
+Do i need to model my type theory's meta-theory? then HOL (it's small). 
+
+- the compiler i verify in the kernel then speeds up the kernel! 
+
+
+- chlipala's light bulb paper is nice!
+- **the revenge of the son of the lisp machine**
+- david Milawa (to-read)
 
 ---
 
